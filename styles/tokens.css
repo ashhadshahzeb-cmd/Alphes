@@ -1,0 +1,83 @@
+/*
+ * ALPHES design tokens. The single source for color, type, space and motion.
+ * Names map one to one to Figma variables: --color-ink becomes "color/ink".
+ * Tailwind reads this file, so bg-ink, text-muted and font-mono come from here.
+ */
+@theme static {
+  /* Reset Tailwind defaults so only our tokens exist. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Color, light surfaces */
+  --color-panel: #ffffff;
+  --color-steel: #f3f4f8;
+  --color-line: #d0d4e4;
+  --color-muted: #555978;
+
+  /* Color, navy surfaces. Large areas run from deep at the top to ink at the bottom. */
+  --color-ink: #0d0a35;
+  --color-deep: #123674;
+  --color-ink-raised: #1b2260;
+  --color-ink-line: #37407e;
+  --color-mist: #b9c1e2;
+
+  /* Color, actions: buttons, links and the open item. */
+  --color-action: #0b62dc;
+  --color-action-deep: #084aad;
+  --color-sky: #86b9ff;
+
+  /* Color, key figures and the next step. Nothing else. */
+  --color-accent: #e2f763;
+
+  /* Color, temperature and flow only. Never decoration. */
+  --color-supply: #0c98d6;
+  --color-return: #f0562c;
+
+  /* Color, form errors. Dark enough not to be read as the hot side. */
+  --color-error: #96211b;
+
+  /* Type families */
+  --font-sans: var(--font-inter), "Arial", sans-serif;
+  --font-mono: var(--font-source-code), "Courier New", ui-monospace, monospace;
+
+  /* Type scale */
+  --text-*: initial;
+  --text-note: 0.875rem;
+  --text-note--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --text-lead--line-height: 1.42;
+  --text-title: clamp(1.3125rem, 1.2rem + 0.45vw, 1.625rem);
+  --text-title--line-height: 1.18;
+  --text-heading: clamp(2rem, 1.45rem + 2.3vw, 3.75rem);
+  --text-heading--line-height: 1.06;
+  --text-display: clamp(2.375rem, 1.35rem + 4.1vw, 5.75rem);
+  --text-display--line-height: 1;
+
+  /* Shape */
+  --radius-edge: 0.75rem;
+  --radius-panel: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem);
+
+  /* Layout */
+  --container-sheet: 100rem;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 100rem;
+
+  /* Motion */
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+:root {
+  --space-gutter: clamp(1.25rem, 4vw, 4rem);
+  --space-section: clamp(4.5rem, 9vw, 9rem);
+  --space-column-gap: clamp(1rem, 1.8vw, 2rem);
+  /* Space the floating menu bar takes, with its margin. */
+  --size-header: 5.5rem;
+  --size-header-compact: 4.75rem;
+}

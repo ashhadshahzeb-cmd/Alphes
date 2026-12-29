@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background: var(--color-steel);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    scroll-padding-top: var(--size-header-compact);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  main { flex: 1; }
+  h1, h2, h3, p, dt, dd, li { text-wrap: pretty; }
+  h1, h2 { text-wrap: balance; }
+  a, button, summary, label { touch-action: manipulation; }
+  button, [type="submit"] { cursor: pointer; }
+  dd, output { font-variant-numeric: tabular-nums; }
+  table { font-variant-numeric: tabular-nums; border-collapse: collapse; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--color-accent); color: var(--color-ink); }
+}
+
+@utility sheet {
+  width: 100%;
+  max-width: var(--container-sheet);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-column-gap);
+}
+@utility section-y { padding-block: var(--space-section); }
+
+/* Inter, medium and tight. Headlines only. */
+@utility type-head {
+  font-weight: 480;
+  letter-spacing: -0.038em;
+}
+/* Inter, medium bold. Product names and row titles. */
+@utility type-title {
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+/* Source Code Pro capitals. Menu, topics and categories, never above every heading. */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-note);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+/* The navy field behind large scenes and statements. */
+@utility bg-deep {
+  background: linear-gradient(180deg, var(--color-deep), var(--color-ink) 85%);
+}
+
+/* The drafting convention for "not drawn yet". Used only where ALPHES must supply content. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, var(--hatch, var(--color-line)) 0 1px, transparent 1px 9px);
+}
+
+.link {
+  color: var(--color-action);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.on-ink .link { color: inherit; }
+.link:hover { text-decoration-thickness: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cooling unit sequence: tall and pinned when it can move, one still sheet when it cannot. */
+.sequence { height: 560svh; }
+.sequence-still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sequence { height: auto; }
+  .sequence-pin { display: none; }
+  .sequence-still { display: block; }
+}
+html[data-render="static"] .sequence { height: auto; }
+html[data-render="static"] .sequence-pin { display: none; }
+html[data-render="static"] .sequence-still { display: block; }
+
+/* Below 1024px the headline sits above the model, so a short window needs a taller stage. */
+.plant { --plant-stage: max(100svh, 48rem); }
+@media (min-width: 40rem) { .plant { --plant-stage: max(100svh, 56rem); } }
+@media (min-width: 64rem) { .plant { --plant-stage: 100svh; } }
+
+/* Loop diagram on the Technology page. The dash length matches strokeDasharray. */
+.loop-flow { animation: loop-flow 1.6s linear infinite; }
+@keyframes loop-flow { to { stroke-dashoffset: -36; } }
+@media (prefers-reduced-motion: reduce) { .loop-flow { animation: none; } }
+
+/* Hero. On a wide, tall enough window it fills the screen and stays while the next section slides over it. */
+@media (min-width: 64rem) {
+  .hero { height: 100svh; min-height: 42rem; }
+}
+@media (min-width: 64rem) and (min-height: 42rem) {
+  .hero { position: sticky; top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage { animation: hero-rise 0.9s var(--ease-settle) both; }
+  .hero-card { animation: hero-card 0.45s var(--ease-settle) both; }
+}
+@keyframes hero-rise { from { transform: translateY(3.5rem); } }
+@keyframes hero-card { from { transform: translateY(0.75rem); opacity: 0; } }
+
+/* A lit backdrop behind the hero model, so its edges stand out from the navy. */
+.hero-stage {
+  background:
+    radial-gradient(62% 78% at 44% 46%, color-mix(in oklab, var(--color-action) 62%, transparent), transparent),
+    linear-gradient(180deg, var(--color-deep), var(--color-ink));
+}
+/* Hero headline. Blocks dock from the left, the way modules are set on site. */
+.hero-word, .hero-build { display: inline-block; }
+.hero-block {
+  display: inline-block;
+  padding: 0.02em 0 0.09em;
+  background: var(--color-action);
+  color: var(--color-panel);
+  line-height: 0.96;
+}
+.hero-block::before { content: attr(data-t); }
+.hero-block:nth-of-type(2) { border-radius: 0.2em 0 0 0.2em; padding-left: 0.14em; }
+.hero-block:last-child { border-radius: 0 0.2em 0.2em 0; padding-right: 0.14em; }
+.hero-block + .hero-block { box-shadow: inset 1px 0 color-mix(in oklab, var(--color-panel) 45%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word { animation: hero-word 0.7s var(--ease-settle) both; }
+  .hero-block { animation: hero-dock 0.75s var(--ease-settle) both 0.45s; transition: translate 0.4s var(--ease-settle), border-radius 0.4s var(--ease-settle); }
+  .hero-block:nth-of-type(3) { animation-delay: 0.6s; }
+  .hero-block:last-child { animation-delay: 0.75s; }
+  @media (hover: hover) {
+    .hero-build:hover .hero-block { border-radius: 0.2em; }
+    .hero-build:hover .hero-block:nth-of-type(2) { translate: -0.08em; }
+    .hero-build:hover .hero-block:last-child { translate: 0.08em; }
+  }
+}
+@keyframes hero-word { from { transform: translateY(0.5em) rotate(3deg); opacity: 0; } }
+@keyframes hero-dock { from { transform: translate(1.4em, -0.5em); opacity: 0; border-radius: 0.2em; } }
+
+/*
+ * Five figures. Each panel is as large as the open one and slides over the panel before it.
+ * --after is 1 for panels that come after the open one.
+ */
+.deck { --strip: 4.25rem; --open: 26rem; height: calc(var(--strip) * 4 + var(--open)); }
+.deck-panel {
+  inset: 0 0 auto;
+  height: var(--open);
+  transform: translateY(calc(var(--i) * var(--strip) + var(--after) * (var(--open) - var(--strip))));
+  transition: transform 0.8s var(--ease-settle);
+}
+.deck-body, .deck-image { transition: opacity 0.35s, translate 0.8s var(--ease-settle); }
+.deck-panel[data-open="false"] .deck-body, .deck-panel[data-open="false"] .deck-image { opacity: 0; }
+.deck-panel[data-open="false"] .deck-image { translate: 12% 0; }
+.deck-panel[data-open="true"] .wheel { transition: transform 1.8s cubic-bezier(0.25, 0.6, 0.15, 1) 0.15s; }
+@media (min-width: 64rem) {
+  .deck { height: clamp(27rem, 60svh, 38rem); container-type: inline-size; --strip: 8.5cqw; --open: 66cqw; }
+  .deck-panel {
+    inset: 0 auto 0 0;
+    height: auto;
+    width: var(--open);
+    transform: translateX(calc(var(--i) * var(--strip) + var(--after) * (var(--open) - var(--strip))));
+  }
+  .deck-tab { top: auto; bottom: 1.5rem; left: 0; width: 8.5cqw; height: auto; padding: 0; justify-content: center; writing-mode: vertical-rl; rotate: 180deg; transition: opacity 0.3s; }
+  .deck-panel[data-open="true"] .deck-tab { opacity: 0; }
+}
+
+.chat { animation: chat 0.5s var(--ease-settle) both; }
+@keyframes chat { from { transform: translateY(1rem) scale(0.92); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chat { animation: none; } }
+.footer-name {
+  background: linear-gradient(180deg, var(--color-sky), var(--color-action) 45%, var(--color-ink) 105%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Products page. */
+.catalog-banner {
+  background:
+    radial-gradient(48% 75% at 62% 62%, color-mix(in oklab, var(--color-action) 66%, transparent), transparent),
+    linear-gradient(180deg, var(--color-deep), var(--color-ink));
+}
+.catalog-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230d0a35' stroke-width='1.8'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lineup { animation: lineup 0.8s var(--ease-settle) both; }
+  .catalog-card, .compare-bar { animation: hero-card 0.5s var(--ease-settle) both; }
+  .compare-sheet[open] { animation: sheet-up 0.45s var(--ease-settle); }
+}
+@keyframes lineup { from { transform: translateX(3rem); opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(4rem); } }
+
+/* Product families. On a tall enough window each panel pins below the menu bar and the next one slides over it. */
+.family-navy {
+  background:
+    radial-gradient(50% 65% at 70% 45%, color-mix(in oklab, var(--color-action) 62%, transparent), transparent),
+    linear-gradient(180deg, var(--color-deep), var(--color-ink));
+}
+@media (min-width: 64rem) {
+  .family { min-height: min(100svh - 6.75rem, 50rem); display: grid; }
+}
+@media (min-width: 80rem) and (min-height: 50rem), (min-width: 64rem) and (min-height: 54rem) {
+  .family { position: sticky; top: 5.5rem; }
+}
+
+/*
+ * Scroll effects, tied to scroll position in CSS so they run backwards too.
+ * Browsers without scroll timelines, and visitors who ask for less motion, see the finished state.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .join { view-timeline: --join block; }
+    @media (min-width: 64rem) {
+      .join-half { animation: join-left linear both; animation-timeline: --join; animation-range: entry 0% cover 45%; }
+      .join-half + .join-half { animation-name: join-right; }
+      .join-pipes { animation: join-pipes linear both; animation-timeline: --join; animation-range: cover 40% cover 52%; }
+    }
+    @media (min-width: 40rem) {
+      .quote { animation: quote-drift linear both; animation-timeline: view(); animation-range: cover; }
+      .quote-late { animation-name: quote-drift-late; }
+    }
+    .footer-name { animation: footer-name linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .review-model { animation: figure-image linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @media (min-width: 64rem) and (min-height: 42rem) {
+      .hero-inner { animation: hero-recede linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; transform-origin: 50% 40%; }
+    }
+  }
+}
+@keyframes join-left { from { transform: translateX(-9rem) rotate(-3deg); border-radius: var(--radius-panel); } }
+@keyframes join-right { from { transform: translateX(9rem) rotate(3deg); border-radius: var(--radius-panel); } }
+@keyframes join-pipes { from { clip-path: inset(0 50% round 1rem); } to { clip-path: inset(0 0% round 1rem); } }
+@keyframes figure-image { from { translate: 14% 0; } }
+@keyframes quote-drift { from { translate: 0 1.5rem; } to { translate: 0 -1.5rem; } }
+@keyframes quote-drift-late { from { translate: 0 4rem; } to { translate: 0 -4rem; } }
+@keyframes footer-name { from { transform: translateY(45%); } }
+@keyframes hero-recede { to { transform: scale(0.93); } }
