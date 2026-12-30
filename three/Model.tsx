@@ -77,7 +77,7 @@ function Part({ part, materials, drive, live }: PartProps) {
 
   const own = useMemo(() => {
     if (!fades) return null;
-    const outline = new LineSegments(outlineOf(meshes), new LineBasicMaterial({ color: "#555978", transparent: true, opacity: 0 }));
+    const outline = new LineSegments(outlineOf(meshes), new LineBasicMaterial({ color: "#4a5d56", transparent: true, opacity: 0 }));
     const clones = new Map(meshes.map(({ material }) => [material, materials[material].clone()] as const));
     return { outline, clones };
   }, [fades, meshes, materials]);

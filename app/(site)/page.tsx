@@ -25,7 +25,7 @@ export default async function HomePage() {
       {unit && <CoolingSequence parts={unit.components} />}
       <Strengths />
       <CoInnovation />
-      <Families products={all.map(({ slug, name, category, purpose, keyFigures }) => ({ slug, name, category, purpose, keyFigures }))} />
+      <Families products={all.map(({ slug, name, category }) => ({ slug, name, category }))} />
       <TrustedBy />
       <AboutShort />
       <News />

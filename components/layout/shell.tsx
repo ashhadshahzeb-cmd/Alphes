@@ -8,7 +8,7 @@ import { Header } from "./header";
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only z-50 rounded-full bg-accent px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      <a href="#main" className="sr-only z-50 rounded-edge bg-accent px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Skip to main content
       </a>
       <Header />
@@ -54,7 +54,7 @@ function Footer() {
           <p>Concept demo. Product names, range and values are samples for ALPHES to confirm.</p>
         </div>
         <div aria-hidden="true" className="@container mt-10 select-none">
-          <p className="footer-name type-head text-center text-[length:27.5cqw] leading-[0.86] tracking-[-0.055em]! whitespace-nowrap">ALPHES</p>
+          <p className="footer-name type-head text-center text-[length:33cqw] leading-[1.02] whitespace-nowrap">ALPHES</p>
         </div>
       </div>
     </footer>

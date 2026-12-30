@@ -4,19 +4,19 @@ export type MaterialKey =
   | "paint" | "graphite" | "dark" | "steel" | "galvanized" | "fin" | "concrete" | "screen" | "light" | "supply" | "return";
 
 const finish: Record<Exclude<MaterialKey, "supply" | "return">, ConstructorParameters<typeof MeshStandardMaterial>[0]> = {
-  paint: { color: "#e3e6f0", roughness: 0.5, metalness: 0.05 },
-  graphite: { color: "#4b5170", roughness: 0.46, metalness: 0.2 },
-  dark: { color: "#1d2136", roughness: 0.55, metalness: 0.2 },
-  steel: { color: "#c6cbdb", roughness: 0.28, metalness: 0.92 },
-  galvanized: { color: "#8d93a6", roughness: 0.46, metalness: 0.7 },
-  fin: { color: "#a7adbd", roughness: 0.42, metalness: 0.75 },
-  concrete: { color: "#27335f", roughness: 0.94, metalness: 0 },
-  screen: { color: "#0a0d26", emissive: "#d9e4e6", emissiveIntensity: 0.55, roughness: 0.2 },
+  paint: { color: "#f2f4f1", roughness: 0.5, metalness: 0.05 },
+  graphite: { color: "#3f5049", roughness: 0.46, metalness: 0.2 },
+  dark: { color: "#18231f", roughness: 0.55, metalness: 0.2 },
+  steel: { color: "#ccd3cf", roughness: 0.28, metalness: 0.92 },
+  galvanized: { color: "#8f9a95", roughness: 0.46, metalness: 0.7 },
+  fin: { color: "#aab4af", roughness: 0.42, metalness: 0.75 },
+  concrete: { color: "#2f5548", roughness: 0.94, metalness: 0 },
+  screen: { color: "#0b1512", emissive: "#d9e4e6", emissiveIntensity: 0.55, roughness: 0.2 },
   light: { color: "#ffffff", emissive: "#f3f7f8", emissiveIntensity: 1.4 },
 };
 
 /** Thermal colors match --color-supply and --color-return in styles/tokens.css. */
-const thermal = { supply: "#0c98d6", return: "#f0562c" } as const;
+const thermal = { supply: "#0a7fc2", return: "#f04a16" } as const;
 
 export type FlowUniforms = { uTime: { value: number }; uFlow: { value: number }; uPulse: { value: number } };
 export type MaterialSet = Record<MaterialKey, MeshStandardMaterial> & { readonly flow: FlowUniforms };

@@ -54,7 +54,7 @@ export function Catalog({ products, initial }: { products: readonly Product[]; i
           <Pills label="Cooling type" value={query.cooling} onChange={(cooling) => update({ cooling })} options={[[null, "Any"], ...(Object.entries(coolingTypes) as [CoolingType, string][])]} />
           <label className="block max-sm:w-full">
             <span className="mb-2 block text-note font-medium text-muted">Capacity</span>
-            <select value={query.capacity ?? ""} onChange={(e) => update({ capacity: (e.target.value || null) as CapacityBand | null })} className="catalog-select min-h-12.5 w-full cursor-pointer appearance-none rounded-full border border-ink/20 bg-panel pr-12 pl-5 font-medium hover:border-ink sm:w-auto">
+            <select value={query.capacity ?? ""} onChange={(e) => update({ capacity: (e.target.value || null) as CapacityBand | null })} className="catalog-select min-h-12.5 w-full cursor-pointer appearance-none rounded-edge border border-ink/20 bg-panel pr-12 pl-5 font-medium hover:border-ink sm:w-auto">
               <option value="">Any capacity</option>
               {(Object.keys(capacityBands) as CapacityBand[]).map((k) => <option key={k} value={k}>{capacityBands[k].label}</option>)}
             </select>
@@ -86,10 +86,10 @@ export function Catalog({ products, initial }: { products: readonly Product[]; i
               const full = !picked && query.compare.length >= MAX_COMPARE;
               return (
                 <li key={p.slug} className="catalog-card group relative flex flex-col rounded-panel bg-panel p-3 lg:p-4">
-                  <div className="relative aspect-16/11 overflow-clip rounded-[calc(var(--radius-panel)-0.75rem)] bg-linear-to-b from-steel to-line/70">
+                  <div className="relative aspect-16/11 overflow-clip rounded-edge bg-linear-to-b from-steel to-line/70">
                     <Still name={`${p.slug}-closed`} alt="" sizes="(min-width: 48rem) 46vw, 92vw" priority={i === 0} className="absolute inset-0 size-full object-contain p-5 transition duration-500 ease-settle group-focus-within:scale-95 group-focus-within:opacity-0 group-hover:scale-95 group-hover:opacity-0 lg:p-8" />
                     <Still name={`${p.slug}-exploded`} alt="" sizes="(min-width: 48rem) 46vw, 92vw" className="absolute inset-0 size-full scale-90 object-contain p-3 opacity-0 transition duration-500 ease-settle group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:scale-100 group-hover:opacity-100 lg:p-5" />
-                    <label className={`absolute top-3 right-3 z-10 inline-flex min-h-11 items-center gap-2.5 rounded-full px-4 text-note font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink lg:top-4 lg:right-4 ${picked ? "cursor-pointer bg-ink text-panel" : full ? "bg-steel text-muted" : "cursor-pointer bg-panel hover:bg-ink hover:text-panel"}`}>
+                    <label className={`absolute top-3 right-3 z-10 inline-flex min-h-11 items-center gap-2.5 rounded-edge px-4 text-note font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink lg:top-4 lg:right-4 ${picked ? "cursor-pointer bg-ink text-panel" : full ? "bg-steel text-muted" : "cursor-pointer bg-panel hover:bg-ink hover:text-panel"}`}>
                       <input type="checkbox" checked={picked} disabled={full} onChange={() => toggleCompare(p.slug)} className="size-4.5 accent-action outline-none" />
                       <span>{full ? "Three is the limit" : "Compare"}<span className="sr-only">{full ? ". Compare" : ""} {p.name}</span></span>
                     </label>
@@ -102,7 +102,7 @@ export function Catalog({ products, initial }: { products: readonly Product[]; i
                         </h2>
                         <p className="mt-2 max-w-[44ch] text-muted">{p.purpose}</p>
                       </div>
-                      <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full border border-ink/25 transition-colors group-hover:border-action group-hover:bg-action group-hover:text-panel">
+                      <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-edge border border-ink/25 transition-colors group-hover:border-action group-hover:bg-action group-hover:text-panel">
                         <svg width="16" height="14" viewBox="0 0 14 12" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M0 6h12M7.5 1.2 12.3 6l-4.8 4.8" /></svg>
                       </span>
                     </div>
@@ -122,7 +122,7 @@ export function Catalog({ products, initial }: { products: readonly Product[]; i
         )}
 
         {compared.length > 0 && (
-          <div role="region" aria-label="Compare products" className="compare-bar on-ink sticky bottom-3 z-30 mx-auto mt-6 flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-[1.75rem] bg-ink p-3 text-steel ring-1 ring-ink-line sm:bottom-5 sm:pl-4">
+          <div role="region" aria-label="Compare products" className="compare-bar on-ink sticky bottom-3 z-30 mx-auto mt-6 flex w-full max-w-4xl flex-wrap lg:flex-nowrap items-center justify-between gap-x-6 gap-y-3 rounded-edge bg-ink p-3 text-steel ring-1 ring-ink-line sm:bottom-5 sm:pl-4">
             <div className="flex min-w-0 items-center gap-4">
               <div aria-hidden="true" className="flex gap-1.5">
                 {Array.from({ length: MAX_COMPARE }, (_, i) => {
@@ -138,9 +138,9 @@ export function Catalog({ products, initial }: { products: readonly Product[]; i
                 {compared.length === 1 ? `${compared[0]!.name}. Add one or two more to compare.` : compared.map((p) => p.name).join(", ")}
               </p>
             </div>
-            <div className="flex items-center gap-5 max-sm:w-full max-sm:justify-between">
+            <div className="flex shrink-0 items-center gap-5 max-sm:w-full max-sm:justify-between">
               <button type="button" onClick={() => update({ compare: [] })} className="link min-h-11 px-1 font-medium">Clear</button>
-              <Button disabled={compared.length < 2} onClick={() => compareSheet.current?.showModal()} className="min-h-12!">
+              <Button go disabled={compared.length < 2} onClick={() => compareSheet.current?.showModal()} className="min-h-12!">
                 Compare {compared.length} side by side
               </Button>
             </div>
@@ -179,11 +179,11 @@ function Pills<K extends string>({ label, value, options, onChange, count, onInk
   return (
     <fieldset className={onInk ? "mt-8 mb-5 sm:mb-8 lg:mt-2 lg:mb-9" : "max-sm:w-full"}>
       <legend className={hideLabel ? "sr-only" : "mb-2 text-note font-medium text-muted"}>{label}</legend>
-      <div className={`flex w-full gap-1 p-1 ${onInk ? "flex-col rounded-[1.75rem] bg-ink ring-1 ring-ink-line sm:w-fit sm:flex-row sm:rounded-full" : "rounded-full border border-ink/20 bg-panel sm:w-fit"}`}>
+      <div className={`flex w-full gap-1 p-1 ${onInk ? "flex-col rounded-edge bg-ink ring-1 ring-ink-line sm:w-fit sm:flex-row sm:rounded-edge" : "rounded-edge border border-ink/20 bg-panel sm:w-fit"}`}>
         {options.map(([k, text]) => (
           <label
             key={k ?? "all"}
-            className={`flex cursor-pointer items-center justify-center gap-2.5 rounded-full font-medium whitespace-nowrap transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 ${onInk ? "min-h-12 px-5 text-mist hover:text-panel has-checked:bg-panel has-checked:text-ink has-focus-visible:outline-panel lg:min-h-13 lg:px-7" : "min-h-10 flex-auto px-3.5 text-muted max-sm:px-2 max-sm:text-[0.9375rem] hover:text-ink has-checked:bg-ink has-checked:text-panel has-focus-visible:outline-ink sm:px-4.5"}`}
+            className={`flex cursor-pointer items-center justify-center gap-2.5 rounded-edge font-medium whitespace-nowrap transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 ${onInk ? "min-h-12 px-5 text-mist hover:text-panel has-checked:bg-panel has-checked:text-ink has-focus-visible:outline-panel lg:min-h-13 lg:px-7" : "min-h-10 flex-auto px-3.5 text-muted max-sm:px-2 max-sm:text-[0.9375rem] hover:text-ink has-checked:bg-ink has-checked:text-panel has-focus-visible:outline-ink sm:px-4.5"}`}
           >
             <input type="radio" name={label} value={k ?? ""} checked={value === k} onChange={() => onChange(k)} className="sr-only" />
             {text}

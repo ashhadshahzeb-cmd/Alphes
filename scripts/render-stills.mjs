@@ -54,10 +54,10 @@ if (!only.length || only.includes("og")) {
   const data = async (path, type) => `data:${type};base64,${(await readFile(path)).toString("base64")}`;
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(`<style>
-    @font-face{font-family:A;src:url(${await data("app/fonts/inter-var.woff2", "font/woff2")});font-weight:100 900}
-    body{margin:0;background:linear-gradient(#123674,#0d0a35 85%);color:#fff;font-family:A;font-weight:480;letter-spacing:-.042em;overflow:hidden}
+    @font-face{font-family:A;src:url(${await data("app/fonts/sofia-sans-extra-condensed-var.woff2", "font/woff2")});font-weight:1 1000}
+    body{margin:0;background:linear-gradient(#1b4a3e,#10231e 85%);color:#fff;font-family:A;font-weight:740;overflow:hidden}
     img{position:absolute;left:-130px;top:-35px;width:1330px} p{position:absolute;margin:0;left:56px}
-  </style><img src="${await data("public/stills/plant-overview-wide.webp", "image/webp")}"><p style="top:52px;font-size:30px">ALPHES</p><p style="top:112px;font-size:58px;line-height:1">Data center capacity,<br><span style="color:#86b9ff">built in modules.</span></p>`);
+  </style><img src="${await data("public/stills/plant-overview-wide.webp", "image/webp")}"><p style="top:52px;font-size:44px">ALPHES</p><p style="top:112px;font-size:84px;line-height:.95">Data center capacity,<br><span style="color:#a9d0bf">built in modules.</span></p>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(200);
   await sharp(await page.screenshot()).jpeg({ quality: 86 }).toFile("public/og.jpg");

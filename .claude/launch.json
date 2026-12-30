@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "alphes-demo", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 3000 }
+    { "name": "alphes-demo", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 3000 },
+    { "name": "alphes-demo-3100", "runtimeExecutable": "npm", "runtimeArgs": ["start", "--", "-p", "3100"], "port": 3100 }
   ]
 }

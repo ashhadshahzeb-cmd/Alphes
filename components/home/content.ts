@@ -25,8 +25,8 @@ export const strengths = [
 ] as const;
 
 export const families = [
-  { category: "modular-data-centers", name: "Modular Data Centers", tagline: "Data halls and power, finished in the factory and joined on site.", button: "View modular data centers" },
-  { category: "advanced-cooling", name: "Advanced Cooling", tagline: "Every step of the heat path, from the rack to outside air.", button: "View cooling systems" },
+  { category: "modular-data-centers", name: "Modular Data Centers", tagline: "Data halls and power, finished in the factory and joined on site." },
+  { category: "advanced-cooling", name: "Advanced Cooling", tagline: "Every step of the heat path, from the rack to outside air." },
 ] as const;
 
 /** Written for the demo and tagged as samples on the page. Replace with approved customer quotes. */

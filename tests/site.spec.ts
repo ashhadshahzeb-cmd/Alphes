@@ -17,7 +17,7 @@ test("main navigation reaches each page", async ({ page }) => {
   await expect(page.getByRole("status")).toHaveText("2 products");
   await visit("Capabilities", "Manufacturing", "/capabilities/manufacturing", "Manufacturing");
   await visit(null, "Technology", "/technology", "How liquid cooling works");
-  await visit(null, "About", "/about", "Infrastructure for dense compute");
+  await visit(null, "About", "/about", "The people behind the hall and its cooling");
   await visit(null, "Request a design review", "/design-review", "Request a design review");
 });
 
@@ -103,7 +103,9 @@ test("copy follows the honesty and style rules", async ({ request }) => {
     // Nothing may come over from the reference site: names, models, figures or slogans.
     expect(html, path).not.toMatch(/coolit|ecolab|\bCHx|\bAHx|omni|liquid ?lab|nvidia|supermicro|gigabyte|world leader|trusted by the best|300\+|million|calgary/i);
     expect(html, path).toContain("Concept demo");
-    if (path.startsWith("/products") || path === "/") expect(html, path).toContain("Sample data");
+    if (path.startsWith("/products")) expect(html, path).toContain("Sample data");
+    if (path === "/") expect(html, path).toContain("Sample figures, for ALPHES to confirm");
+    if (path === "/about") for (const tag of ["Sample content to confirm", "Sample history", "Sample roles", "Sample locations"]) expect(html, path).toContain(tag);
   }
 });
 
@@ -128,3 +130,15 @@ for (const [width, height] of [...widths, [1024, 700]] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+test("company timeline switches year by mouse and keyboard", async ({ page }) => {
+  await page.goto("/about");
+  const line = page.locator("[data-timeline]");
+  await expect(line.getByRole("heading", { level: 3 })).toHaveText(["A workshop for cooling skids"]);
+  await line.getByRole("button", { name: "2020" }).click();
+  await expect(line.getByRole("heading", { level: 3, name: "The first modular hall" })).toBeVisible();
+  await expect(line.getByRole("heading", { level: 3, name: "A workshop for cooling skids" })).toBeHidden();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(line.getByRole("heading", { level: 3, name: "A test bay under one roof" })).toBeVisible();
+});

@@ -87,7 +87,7 @@ Rebuild afterwards, because label positions are saved in `lib/stills.json`.
 
 ### Brand
 
-Change colors, type and spacing in `styles/tokens.css` and fonts in `app/layout.tsx`. The name is plain text in `components/layout/header.tsx` and `shell.tsx`. The icon is `app/icon.svg` and the sharing image is `public/og.jpg`. 3D material colors are in `three/materials.ts`.
+Change colors, type and spacing in `styles/tokens.css` and fonts in `app/layout.tsx`. The fonts are Sofia Sans and Sofia Sans Extra Condensed, served from `app/fonts` under the SIL Open Font License. The condensed font is scaled up there with `size-adjust`, so it fits the layout. The name is plain text in `components/layout/header.tsx` and `shell.tsx`. The icon is `app/icon.svg` and the sharing image is `public/og.jpg`. 3D material colors are in `three/materials.ts`.
 
 ## How 3D is loaded
 

@@ -5,15 +5,13 @@ import { useStage } from "@/lib/render-mode";
 import { restingTurn } from "@/three/turn";
 import { ButtonLink, control } from "../ui/button";
 import { Still } from "../ui/still";
-import { SampleTag } from "../ui/tag";
 import { TurnButtons } from "../ui/turn-buttons";
-import { Value } from "../ui/units";
 import { families } from "./content";
 
 const ProductStage = lazy(() => import("@/three/stages/ProductStage"));
 const ignore = () => {};
 
-export type FamilyProduct = Pick<Product, "slug" | "name" | "category" | "purpose" | "keyFigures">;
+export type FamilyProduct = Pick<Product, "slug" | "name" | "category">;
 
 /** Two large panels. The second slides over the first, and each shows its products on one live 3D stage. */
 export function Families({ products }: { products: readonly FamilyProduct[] }) {
@@ -76,39 +74,16 @@ function Family({ family, products, navy }: { family: (typeof families)[number];
           <div className="col-span-12 flex flex-col p-5 sm:p-8 lg:order-1 lg:col-span-5 lg:py-10 lg:pr-0 lg:pl-11">
             <h3 id={`family-${family.category}`} className="type-head text-heading">{family.name}</h3>
             <p className={`mt-2 max-w-[40ch] ${navy ? "text-mist" : "text-muted"}`}>{family.tagline}</p>
-            <ul className="mt-6 lg:mt-auto lg:pt-6">
-              {products.map((p, i) => {
-                const on = i === at;
-                return (
-                  <li key={p.slug} className={`border-t ${navy ? "border-mist/30" : "border-ink/20"}`}>
-                    <h4>
-                      <button type="button" aria-expanded={on} aria-controls={`about-${p.slug}`} onClick={() => setAt(i)} className={`flex min-h-13 w-full items-center gap-4 text-left transition-[font-size,color] duration-300 ${on ? "type-title text-title" : navy ? "text-mist hover:text-panel" : "text-muted hover:text-ink"}`}>
-                        <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full transition-colors ${on ? (navy ? "bg-sky" : "bg-action") : "border border-current"}`} />
-                        {p.name}
-                      </button>
-                    </h4>
-                    <div id={`about-${p.slug}`} inert={!on} className={`grid transition-[grid-template-rows,opacity] duration-400 ease-settle ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0"}`}>
-                      <div className="overflow-hidden pl-6.5">
-                        <p className={`max-w-[44ch] ${navy ? "text-mist" : "text-muted"}`}>{p.purpose}</p>
-                        <dl className="mt-3 flex flex-wrap items-end gap-x-8 gap-y-2">
-                          {p.keyFigures.slice(0, 2).map((s) => (
-                            <div key={s.label}>
-                              <dt className={`text-note ${navy ? "text-mist" : "text-muted"}`}>{s.label}</dt>
-                              <dd className="type-title text-title"><Value value={s.value} /></dd>
-                            </div>
-                          ))}
-                          <div><dt className="sr-only">Status</dt><dd><SampleTag onInk={navy} /></dd></div>
-                        </dl>
-                        <ButtonLink href={`/products/${p.slug}`} look={navy ? "outline-on-ink" : "outline"} className="mx-1 mt-4 mb-5 min-h-11! px-5! py-2! text-note!">See the {p.name}</ButtonLink>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
+            <ul className="my-7 lg:my-auto">
+              {products.map((p, i) => (
+                <li key={p.slug}>
+                  <button type="button" aria-pressed={i === at} onClick={() => setAt(i)} className={`type-title relative flex min-h-13 w-full items-center pl-6 text-left text-title transition-colors before:absolute before:inset-y-0 before:left-0 before:w-1 before:transition-colors ${navy ? "text-mist before:bg-mist/25 hover:text-panel aria-pressed:text-panel aria-pressed:before:bg-accent" : "text-muted before:bg-ink/15 hover:text-ink aria-pressed:text-ink aria-pressed:before:bg-action"}`}>
+                    {p.name}
+                  </button>
+                </li>
+              ))}
             </ul>
-            <div className={`border-t pt-5 ${navy ? "border-mist/30" : "border-ink/20"}`}>
-              <ButtonLink href={`/products?category=${family.category}`}>{family.button}</ButtonLink>
-            </div>
+            <ButtonLink href={`/products/${slug}`} className="self-start">See the {name}</ButtonLink>
           </div>
         </div>
       </article>

@@ -83,7 +83,7 @@ export function KeyFigures() {
                 </div>
                 <button type="button" aria-pressed={on} onClick={() => pick(i)} onPointerEnter={(e) => e.pointerType === "mouse" && pick(i)} className="absolute inset-0 text-left focus-visible:-outline-offset-8">
                   <span className="deck-tab type-title absolute top-0 left-0 flex h-17 items-center gap-4 px-5 text-title whitespace-nowrap">
-                    <span aria-hidden="true" className="size-2.5 rounded-full bg-current" />{f.short}
+                    <span aria-hidden="true" className="size-2.5 rounded-edge bg-current" />{f.short}
                   </span>
                 </button>
               </li>

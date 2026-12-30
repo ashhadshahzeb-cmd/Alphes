@@ -41,25 +41,23 @@
 }
 @utility section-y { padding-block: var(--space-section); }
 
-/* Inter, medium and tight. Headlines only. */
+/* Condensed bold, like lettering on a machine plate. Headlines and large figures. */
 @utility type-head {
-  font-weight: 480;
-  letter-spacing: -0.038em;
+  font-family: var(--font-head);
+  font-weight: 740;
+  letter-spacing: -0.002em;
 }
-/* Inter, medium bold. Product names and row titles. */
+/* Body face, bold. Product names and row titles. */
 @utility type-title {
-  font-weight: 520;
-  letter-spacing: -0.02em;
+  font-weight: 640;
+  letter-spacing: -0.008em;
 }
-/* Source Code Pro capitals. Menu, topics and categories, never above every heading. */
+/* Small bold line. Topics and categories, never above every heading. */
 @utility type-label {
-  font-family: var(--font-mono);
   font-size: var(--text-note);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-weight: 650;
 }
-/* The navy field behind large scenes and statements. */
+/* The dark green field behind large scenes and statements. */
 @utility bg-deep {
   background: linear-gradient(180deg, var(--color-deep), var(--color-ink) 85%);
 }
@@ -76,7 +74,29 @@
   text-underline-offset: 0.22em;
 }
 .on-ink .link { color: inherit; }
-.link:hover { text-decoration-thickness: 2px; }
+
+/*
+ * Buttons. A small dot leads the label. On hover it grows until it fills the button.
+ * --face is the button, --dot the dot, --fill the hover color if it differs from the dot, --text and --text-over the text before and after.
+ */
+.btn { border-color: var(--edge); background-color: var(--face); color: var(--text); transition: color 0.25s, background-color 0.25s; }
+.btn-go { gap: 0.75rem; }
+.btn-go::before { content: ""; z-index: -1; width: 0.5rem; height: 0.5rem; flex: none; border-radius: 50%; background: var(--dot); transition: scale 0.5s var(--ease-settle), background-color 0.15s; }
+.btn:hover:not(:disabled) { color: var(--text-over); }
+.btn-go:hover:not(:disabled)::before { scale: 120; background: var(--fill, var(--dot)); }
+.btn:not(.btn-go):hover:not(:disabled) { background-color: var(--fill, var(--dot)); }
+.btn-solid { --face: var(--color-action); --dot: var(--color-accent); --fill: var(--color-ink); --edge: transparent; --text: var(--color-panel); --text-over: var(--color-panel); }
+.btn-outline { --face: transparent; --dot: var(--color-action); --edge: color-mix(in srgb, var(--color-ink) 55%, transparent); --text: var(--color-ink); --text-over: var(--color-panel); }
+.btn-outline-on-ink { --face: transparent; --dot: var(--color-accent); --edge: var(--color-mist); --text: var(--color-panel); --text-over: var(--color-ink); }
+/* The next step is mint on every dark field. */
+.on-ink .btn-solid { --face: var(--color-accent); --dot: var(--color-action); --fill: var(--color-action); --edge: var(--color-accent); --text: var(--color-ink); --text-over: var(--color-panel); }
+
+/* The picture beside the review question follows the chosen answer. */
+.review-still { opacity: 0; translate: 4% 0; transition: opacity 0.45s, translate 0.7s var(--ease-settle); }
+.review:has([value="new-build"]:checked) [data-for="new-build"],
+.review:has([value="expansion"]:checked) [data-for="expansion"],
+.review:has([value="retrofit"]:checked) [data-for="retrofit"],
+.review:has([value="evaluation"]:checked) [data-for="evaluation"] { opacity: 1; translate: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -119,10 +139,12 @@ html[data-render="static"] .sequence-still { display: block; }
   .hero-stage { animation: hero-rise 0.9s var(--ease-settle) both; }
   .hero-card { animation: hero-card 0.45s var(--ease-settle) both; }
 }
+@media (prefers-reduced-motion: no-preference) { .menu-panel { animation: menu-panel 0.3s var(--ease-settle); } }
+@keyframes menu-panel { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes hero-rise { from { transform: translateY(3.5rem); } }
 @keyframes hero-card { from { transform: translateY(0.75rem); opacity: 0; } }
 
-/* A lit backdrop behind the hero model, so its edges stand out from the navy. */
+/* A lit backdrop behind the hero model, so its edges stand out from the field. */
 .hero-stage {
   background:
     radial-gradient(62% 78% at 44% 46%, color-mix(in oklab, var(--color-action) 62%, transparent), transparent),
@@ -194,11 +216,11 @@ html[data-render="static"] .sequence-still { display: block; }
 /* Products page. */
 .catalog-banner {
   background:
-    radial-gradient(48% 75% at 62% 62%, color-mix(in oklab, var(--color-action) 66%, transparent), transparent),
+    radial-gradient(48% 75% at 62% 62%, color-mix(in oklab, var(--color-action) 100%, transparent), transparent),
     linear-gradient(180deg, var(--color-deep), var(--color-ink));
 }
 .catalog-select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230d0a35' stroke-width='1.8'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2310231e' stroke-width='1.8'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1.25rem center;
 }

@@ -1,13 +1,17 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { menu, pages } from "@/lib/nav";
 import { ButtonLink } from "../ui/button";
 import { Still } from "../ui/still";
 
-const item = "type-label flex min-h-11 items-center gap-2 underline-offset-[0.5em] hover:underline";
+const item =
+  "relative flex h-full items-center gap-2 px-2.5 text-[1rem] font-semibold whitespace-nowrap transition-colors after:absolute after:inset-x-2.5 xl:after:inset-x-5 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-action after:transition-transform after:duration-300 after:ease-settle hover:text-action hover:after:scale-x-100 focus-visible:-outline-offset-4 aria-expanded:text-action aria-expanded:after:scale-x-100 aria-[current]:after:scale-x-100 xl:px-5 xl:text-body";
 
+/** One white bar in line with the page. A panel of picture cards opens below it. */
 export function Header() {
+  const path = usePathname();
   const bar = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -34,80 +38,60 @@ export function Header() {
   const close = () => dialog.current?.close();
   return (
     <>
-      <header
-        ref={bar}
-        onPointerLeave={(e) => e.pointerType === "mouse" && shut()}
-        className="on-ink fixed inset-x-3 top-3 z-40 mx-auto h-15 max-w-[calc(var(--container-sheet)-1.5rem)] rounded-[1.125rem] bg-ink text-panel ring-1 ring-ink-line/70 sm:inset-x-5 lg:h-16"
-      >
-        <div className="flex h-full items-center justify-between gap-6 pr-3 pl-5 lg:pr-3 lg:pl-8">
-          <Link href="/" onClick={shut} className="type-head flex min-h-11 items-center text-[1.5rem] leading-none">
-            ALPHES
-          </Link>
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+      <header ref={bar} onPointerLeave={(e) => e.pointerType === "mouse" && shut()} className="fixed inset-x-0 top-0 z-40 h-(--size-header) border-b border-line bg-panel text-ink">
+        <div className="sheet flex h-full items-center justify-between gap-6">
+          <Link href="/" onClick={shut} className="type-head flex min-h-11 items-center text-[2rem] leading-none tracking-[0.01em]">ALPHES</Link>
+          <nav aria-label="Main" className="hidden h-full items-center lg:flex">
             {menu.map((group) => (
-              <div key={group.label} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(group.label)}>
-                <button type="button" id={`menu-${group.label}`} aria-expanded={open === group.label} aria-controls={`panel-${group.label}`} onClick={(e) => setOpen(open === group.label && e.detail === 0 ? null : group.label)} className={item}>
+              <div key={group.label} className="h-full" onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(group.label)}>
+                <button type="button" id={`menu-${group.label}`} aria-expanded={open === group.label} aria-controls={`panel-${group.label}`} aria-current={path.startsWith(`/${group.label.toLowerCase()}`) || undefined} onClick={(e) => setOpen(open === group.label && e.detail === 0 ? null : group.label)} className={item}>
                   {group.label}
-                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={open === group.label ? "rotate-180" : ""}><path d="m1 1 4 4 4-4" /></svg>
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={`transition-transform duration-300 ${open === group.label ? "rotate-180" : ""}`}><path d="m1 1 4 4 4-4" /></svg>
                 </button>
-                <div id={`panel-${group.label}`} hidden={open !== group.label} className="absolute inset-x-0 top-full pt-2">
-                  <div className="grid-12 rounded-panel bg-ink p-8 ring-1 ring-ink-line/70 xl:p-10">
-                    <div className="col-span-4">
-                      <p className="type-head text-heading">{group.label}</p>
-                      <p className="mt-3 max-w-[34ch] text-mist">{group.text}</p>
-                    </div>
-                    <ul className="col-span-5 border-t border-ink-line">
-                      {group.links.map((l) => (
-                        <li key={l.href} className="border-b border-ink-line">
-                          <Link href={l.href} onClick={shut} className="block rounded-edge px-3 py-3.5 hover:bg-ink-raised focus-visible:-outline-offset-2">
-                            <span className="type-title block text-title">{l.label}</span>
-                            <span className="block text-mist">{l.text}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="col-span-3 self-start rounded-[1.25rem] bg-linear-to-b from-panel to-line p-3">
-                      <Still name={group.still} alt="" sizes="22rem" className="h-auto w-full" />
-                    </div>
-                  </div>
+                <div id={`panel-${group.label}`} hidden={open !== group.label} className="menu-panel absolute inset-x-0 top-full border-y border-line bg-panel">
+                  <ul className="sheet grid auto-cols-fr grid-flow-col gap-4 py-6">
+                    {group.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} onClick={shut} className="group/c block h-full rounded-edge">
+                          <span className="block rounded-edge bg-steel transition-colors duration-300 group-hover/c:bg-accent"><Still name={l.still} alt="" sizes="22rem" className="h-40 w-full object-contain p-3 xl:h-48" /></span>
+                          <span className="type-title mt-3 block text-[1.25rem] leading-tight group-hover/c:text-action">{l.label}</span>
+                          <span className="mt-1 block text-note text-muted">{l.text}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}
-            {pages.map((l) => (
-              <Link key={l.href} href={l.href} onClick={shut} onPointerEnter={shut} className={item}>{l.label}</Link>
-            ))}
-            <ButtonLink href="/design-review" onClick={shut} className="min-h-10! px-5! py-1.5! text-note!">
-              Request a design review
-            </ButtonLink>
+            {pages.map((l) => <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined} onClick={shut} onPointerEnter={shut} className={item}>{l.label}</Link>)}
+            <ButtonLink href="/design-review" onClick={shut} onPointerEnter={shut} className="ml-2.5 whitespace-nowrap max-xl:text-[1rem] xl:ml-5">Request a design review</ButtonLink>
           </nav>
-          <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="type-label flex min-h-11 items-center px-3 lg:hidden">
+          <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="flex min-h-11 items-center gap-3 font-semibold lg:hidden">
             Menu
+            <svg width="22" height="12" viewBox="0 0 22 12" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M0 1h22M0 11h22" /></svg>
           </button>
         </div>
       </header>
       <dialog ref={dialog} aria-label="Menu" className="on-ink m-0 h-dvh max-h-none w-full max-w-none bg-deep text-panel">
-        <div className="sheet flex min-h-full flex-col pb-10">
-          <div className="flex h-(--size-header) shrink-0 items-center justify-between">
-            <span className="type-head text-[1.5rem] leading-none">ALPHES</span>
-            <button type="button" onClick={close} className="type-label flex min-h-11 items-center px-2">
+        <div className="flex min-h-full flex-col pb-10">
+          <div className="border-b border-ink-line"><div className="sheet flex h-(--size-header) items-center justify-between">
+            <span className="type-head text-[2rem] leading-none tracking-[0.01em]">ALPHES</span>
+            <button type="button" onClick={close} className="flex min-h-11 items-center gap-3 font-semibold">
               Close
+              <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m1 1 14 14M15 1 1 15" /></svg>
             </button>
-          </div>
-          <nav aria-label="Mobile" className="mt-4 grid flex-1 content-start gap-x-12 sm:grid-cols-2">
+          </div></div>
+          <nav aria-label="Mobile" className="sheet grid flex-1 content-start gap-x-12 pt-4 sm:grid-cols-2">
             {menu.map((group) => (
-              <div key={group.label} className="border-t border-ink-line py-5">
-                <h2 className="type-label text-sky">{group.label}</h2>
+              <div key={group.label} className="border-b border-ink-line py-5">
+                <h2 className="text-mist">{group.label}</h2>
                 <ul className="mt-1">
-                  {group.links.map((l) => (
-                    <li key={l.href}><Link href={l.href} onClick={close} className="type-title flex min-h-12 items-center text-title">{l.label}</Link></li>
-                  ))}
+                  {group.links.map((l) => <li key={l.href}><Link href={l.href} onClick={close} className="type-head flex min-h-12 items-center text-[1.75rem] leading-none">{l.label}</Link></li>)}
                 </ul>
               </div>
             ))}
-            {pages.map((l) => (
-              <Link key={l.href} href={l.href} onClick={close} className="type-title flex min-h-16 items-center border-t border-ink-line text-title">{l.label}</Link>
-            ))}
-            <ButtonLink href="/design-review" onClick={close} className="mt-4 sm:col-span-2">Request a design review</ButtonLink>
+            {pages.map((l) => <Link key={l.href} href={l.href} onClick={close} className="type-head flex min-h-16 items-center border-b border-ink-line text-[1.75rem] leading-none">{l.label}</Link>)}
+            <ButtonLink href="/design-review" onClick={close} className="mt-6 sm:col-span-2">Request a design review</ButtonLink>
           </nav>
         </div>
       </dialog>

@@ -102,7 +102,7 @@ function LabelledStill({ slug, parts }: { slug: string; parts: readonly ProductC
         {parts.map((p, i) => {
           const at = anchors[p.id];
           return at ? (
-            <span key={p.id} aria-hidden="true" style={{ left: `${at[0]! * 100}%`, top: `${at[1]! * 100}%` }} className="absolute grid size-7 -translate-1/2 place-items-center rounded-full bg-ink font-mono text-note text-steel">
+            <span key={p.id} aria-hidden="true" style={{ left: `${at[0]! * 100}%`, top: `${at[1]! * 100}%` }} className="absolute grid size-7 -translate-1/2 place-items-center rounded-edge bg-ink font-mono text-note text-steel">
               {i + 1}
             </span>
           ) : null;

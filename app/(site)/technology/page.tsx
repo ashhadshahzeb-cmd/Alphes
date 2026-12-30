@@ -4,6 +4,7 @@ import { captureMethods, terms } from "@/components/technology/content";
 import { LoopDiagram } from "@/components/technology/loop-diagram";
 import { SystemView } from "@/components/technology/system-view";
 import { ButtonLink } from "@/components/ui/button";
+import { CallBand } from "@/components/ui/call-band";
 
 export const metadata: Metadata = {
   title: "Technology",
@@ -66,15 +67,9 @@ export default function TechnologyPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="flow-title" className="bg-accent">
-        <div className="sheet flex flex-wrap items-end justify-between gap-8 py-16 lg:py-24">
-          <div>
-            <h2 id="flow-title" className="type-head max-w-[18ch] text-heading">Work out the flow for your load</h2>
-            <p className="mt-4 max-w-[44ch] text-lead">The calculator on the cooling unit page shows the formula it uses.</p>
-          </div>
-          <ButtonLink href="/products/coolant-distribution-unit#flow">Open the flow calculator</ButtonLink>
-        </div>
-      </section>
+      <CallBand id="flow-title" title="Work out the flow for your load" text="The calculator on the cooling unit page shows the formula it uses." still="coolant-distribution-unit-exploded">
+        <ButtonLink href="/products/coolant-distribution-unit#flow">Open the flow calculator</ButtonLink>
+      </CallBand>
     </div>
   );
 }

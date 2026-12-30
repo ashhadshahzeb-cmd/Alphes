@@ -14,7 +14,7 @@ export function Studio({ radius, center = [0, 0, 0], tone }: { radius: number; c
   return (
     <>
       <Environment resolution={256} frames={1} environmentIntensity={dark ? 0.85 : 1.05}>
-        <color attach="background" args={[dark ? "#1a2558" : "#737b9b"]} />
+        <color attach="background" args={[dark ? "#234f42" : "#84918b"]} />
         <Lightformer form="rect" intensity={3.2} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[9, 5, 1]} color="#f4f8f9" />
         <Lightformer form="rect" intensity={2.4} position={[-7, 2.5, 3]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#eef4f6" />
         <Lightformer form="rect" intensity={1.5} position={[7, 2, 2]} rotation-y={-Math.PI / 2} scale={[6, 1.2, 1]} color="#ffffff" />

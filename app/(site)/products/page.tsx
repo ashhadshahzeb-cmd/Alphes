@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Catalog } from "@/components/catalog/catalog";
 import { ButtonLink } from "@/components/ui/button";
+import { CallBand } from "@/components/ui/call-band";
 import { parseCatalogQuery } from "@/lib/catalog-query";
 import { products } from "@/lib/cms";
 
@@ -16,17 +17,11 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
   for (const [key, value] of Object.entries(raw)) if (typeof value === "string") params.set(key, value);
   const query = parseCatalogQuery(params, all.map((p) => p.slug));
   return (
-    <div className="pt-(--size-header)">
+    <div className="pt-[calc(var(--size-header)+0.75rem)] sm:pt-[calc(var(--size-header)+1.25rem)]">
       <Catalog key={params.toString()} products={all} initial={query} />
-      <section aria-labelledby="help-title" className="px-3 pb-3 sm:px-5 sm:pb-5">
-        <div className="mx-auto flex max-w-[calc(var(--container-sheet)-1.5rem)] flex-wrap items-end justify-between gap-8 rounded-panel bg-accent p-6 py-10 sm:p-10 lg:p-14">
-          <div>
-            <h2 id="help-title" className="type-head max-w-[16ch] text-heading">Not sure which product fits?</h2>
-            <p className="mt-4 max-w-[46ch] text-lead">Send your load and your site. An engineer can then judge which system fits.</p>
-          </div>
-          <ButtonLink href="/design-review">Request a design review</ButtonLink>
-        </div>
-      </section>
+      <CallBand id="help-title" title="Not sure which product fits?" text="Send your load and your site. An engineer can then judge which system fits." still="modular-data-hall-exploded">
+        <ButtonLink href="/design-review">Request a design review</ButtonLink>
+      </CallBand>
     </div>
   );
 }

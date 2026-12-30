@@ -120,7 +120,7 @@ export function ProductViewer({ slug, name, parts }: { slug: string; name: strin
                 style={{ visibility: "hidden" }}
                 className="group/m absolute top-0 left-0 grid size-11 place-items-center"
               >
-                <span className="grid size-8 place-items-center rounded-full border border-ink bg-panel font-mono text-note font-medium transition-colors group-hover/m:border-action group-hover/m:bg-action group-hover/m:text-panel group-aria-pressed/m:border-action group-aria-pressed/m:bg-action group-aria-pressed/m:text-panel">{i + 1}</span>
+                <span className="grid size-8 place-items-center rounded-edge border border-ink bg-panel font-mono text-note font-medium transition-colors group-hover/m:border-action group-hover/m:bg-action group-hover/m:text-panel group-aria-pressed/m:border-action group-aria-pressed/m:bg-action group-aria-pressed/m:text-panel">{i + 1}</span>
               </button>
             ))}
           </div>
@@ -143,7 +143,7 @@ export function ProductViewer({ slug, name, parts }: { slug: string; name: strin
           {parts.map((p, i) => (
             <li key={p.id} className={`border-t border-line transition-colors ${selected === p.id ? "bg-panel" : ""}`}>
               <button type="button" aria-pressed={selected === p.id} onClick={() => choose(p.id)} className="grid w-full grid-cols-[2.25rem_1fr] px-2 py-3.5 text-left hover:bg-panel">
-                <span aria-hidden="true" className="pt-0.5"><span className={`grid size-6 place-items-center rounded-full border border-ink font-mono text-note ${selected === p.id ? "border-action! bg-action text-panel" : ""}`}>{i + 1}</span></span>
+                <span aria-hidden="true" className="pt-0.5"><span className={`grid size-6 place-items-center rounded-edge border border-ink font-mono text-note ${selected === p.id ? "border-action! bg-action text-panel" : ""}`}>{i + 1}</span></span>
                 <span>
                   <span className="block font-semibold">{p.name}</span>
                   <span className="block text-muted">{p.role}</span>

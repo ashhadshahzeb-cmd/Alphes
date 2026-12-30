@@ -2,23 +2,19 @@
 export const menu = [
   {
     label: "Products",
-    text: "Halls, power and cooling. Each can be ordered alone or as one system.",
-    still: "modular-data-hall-exploded",
     links: [
-      { href: "/products?category=modular-data-centers", label: "Modular Data Centers", text: "Data halls and power modules, built in sections" },
-      { href: "/products?category=advanced-cooling", label: "Advanced Cooling", text: "Liquid, row, rack and outdoor cooling" },
-      { href: "/products", label: "All products", text: "Filter and compare the full range" },
+      { href: "/products?category=modular-data-centers", label: "Modular Data Centers", text: "Data halls and power modules, built in sections", still: "modular-data-hall-closed" },
+      { href: "/products?category=advanced-cooling", label: "Advanced Cooling", text: "Liquid, row, rack and outdoor cooling", still: "coolant-distribution-unit-closed" },
+      { href: "/products", label: "All products", text: "Filter and compare the full range", still: "dry-cooler-closed" },
     ],
   },
   {
     label: "Capabilities",
-    text: "What happens between your first load figure and a running site.",
-    still: "coolant-distribution-unit-exploded",
     links: [
-      { href: "/capabilities/design-engineering", label: "Design Engineering", text: "Loads, flows, layouts and interfaces" },
-      { href: "/capabilities/testing-and-validation", label: "Testing and Validation", text: "Proof before a unit ships" },
-      { href: "/capabilities/manufacturing", label: "Manufacturing", text: "Modules and cooling units, built to drawing" },
-      { href: "/capabilities/co-innovation", label: "Co-Innovation", text: "New designs, developed with the customer" },
+      { href: "/capabilities/design-engineering", label: "Design Engineering", text: "Loads, flows, layouts and interfaces", still: "coolant-distribution-unit-exploded" },
+      { href: "/capabilities/testing-and-validation", label: "Testing and Validation", text: "Proof before a unit ships", still: "rear-door-heat-exchanger-exploded" },
+      { href: "/capabilities/manufacturing", label: "Manufacturing", text: "Modules and cooling units, built to drawing", still: "modular-data-hall-exploded" },
+      { href: "/capabilities/co-innovation", label: "Co-Innovation", text: "New designs, developed with the customer", still: "power-module-exploded" },
     ],
   },
 ] as const;

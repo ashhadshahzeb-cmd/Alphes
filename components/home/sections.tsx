@@ -27,7 +27,7 @@ export function Focus() {
               <Still name={h.still} alt="" sizes="(min-width: 64rem) 45vw, 90vw" className="absolute inset-x-0 top-[46%] mx-auto h-[50%] w-auto max-w-none -translate-y-1/2 object-contain lg:top-[47%] lg:h-[54%]" />
               <div className="relative z-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
                 <p className="max-w-[32ch] text-steel">{h.text}</p>
-                <ButtonLink href={h.href} look="outline-on-ink" className="bg-ink/70">{h.link}</ButtonLink>
+                <ButtonLink href={h.href} look="outline-on-ink" className="[--face:var(--color-ink)]">{h.link}</ButtonLink>
               </div>
             </div>
           ))}
@@ -60,7 +60,7 @@ export function TrustedBy() {
                   <svg aria-hidden="true" viewBox="0 0 48 36" fill="currentColor" className={`w-12 ${i === 0 ? "text-sky" : i === 3 ? "text-panel" : "text-action"}`}>
                     <path d="M0 36V20C0 8 6 1.5 18 0v7c-5.500 1.200-8 4.500-8 9h8v20zM28 36V20C28 8 34 1.500 46 0v7c-5.500 1.200-8 4.500-8 9h8v20z" />
                   </svg>
-                  <span className="rounded-full border border-current px-3 py-0.5 text-note font-medium whitespace-nowrap">Sample quote</span>
+                  <span className="rounded-edge border border-current px-3 py-0.5 text-note font-medium whitespace-nowrap">Sample quote</span>
                 </div>
                 <blockquote className="type-title mt-7 text-[clamp(1.3125rem,1.05rem+0.85vw,1.75rem)] leading-[1.28]">{q.text}</blockquote>
                 <figcaption className="mt-auto pt-9">
@@ -100,7 +100,7 @@ export function News() {
         <ul className="grid-12 mt-10 gap-y-8">
           {articles.map((a, i) => (
             <li key={a.title} className={`col-span-12 flex flex-col rounded-panel bg-panel p-4 pb-7 lg:p-5 lg:pb-8 ${i === 0 ? "lg:col-span-6" : "md:col-span-6 lg:col-span-3"}`}>
-              <Still name={a.still} alt="" sizes="(min-width: 64rem) 45vw, 90vw" className={`mb-6 w-full rounded-[1.25rem] bg-linear-to-b from-steel to-line/60 object-contain p-4 ${i === 0 ? "aspect-16/9" : "aspect-4/3"}`} />
+              <Still name={a.still} alt="" sizes="(min-width: 64rem) 45vw, 90vw" className={`mb-6 w-full rounded-edge bg-linear-to-b from-steel to-line/60 object-contain p-4 ${i === 0 ? "aspect-16/9" : "aspect-4/3"}`} />
               <p className="type-label flex flex-wrap items-center gap-3 px-2 text-action"><SampleTag>Sample article</SampleTag>{a.kind}</p>
               <h3 className={`type-title mt-3 px-2 ${i === 0 ? "max-w-[24ch] text-[clamp(1.5rem,1.2rem+1.1vw,2.125rem)] leading-tight" : "text-title"}`}>{a.title}</h3>
             </li>
@@ -111,31 +111,38 @@ export function News() {
   );
 }
 
+const reviewStills = {
+  "new-build": "modular-data-hall-exploded",
+  expansion: "power-module-exploded",
+  retrofit: "coolant-distribution-unit-exploded",
+  evaluation: "dry-cooler-closed",
+} as const satisfies Record<keyof typeof projectTypes, string>;
+
 /** A plain GET form, so the first answer carries into the full form even without JavaScript. */
 export function ReviewCall() {
   return (
-    <section aria-labelledby="review-title" className="bg-steel px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="grid-12 relative mx-auto max-w-[calc(var(--container-sheet)-1.5rem)] gap-y-10 overflow-clip rounded-panel bg-accent p-5 pt-12 sm:p-8 sm:pt-14 lg:p-5 lg:pl-14">
-        <div className="col-span-12 flex flex-col lg:col-span-6 lg:pt-14">
-          <h2 id="review-title" className="type-head max-w-[13ch] text-display">Start with your load and your site</h2>
-          <p className="mt-6 max-w-[40ch] text-lead">Four short steps. An engineer can then judge which system fits and what is missing.</p>
-          <Still name="hero-overview-wide" alt="" sizes="(min-width: 64rem) 60vw, 100vw" className="review-model mt-auto -mb-5 hidden w-[116%] max-w-none -translate-x-[10%] pt-6 lg:block" />
-        </div>
-        <form action="/design-review" className="relative col-span-12 flex flex-col rounded-[calc(var(--radius-panel)-0.5rem)] bg-panel p-5 sm:p-8 lg:col-span-6 lg:p-10 xl:col-span-5 xl:col-start-8">
-          <fieldset className="pb-6">
-            <legend className="type-title text-[clamp(1.5rem,1.2rem+1.1vw,2.125rem)] leading-tight">What are you planning?</legend>
-            <div className="mt-6 grid gap-3">
-              {Object.entries(projectTypes).map(([value, label], i) => (
-                <label key={value} className="group/r flex min-h-18 cursor-pointer lg:min-h-20 items-center justify-between gap-4 rounded-[1.125rem] bg-steel px-5 py-4 text-lead font-medium transition-colors hover:bg-line/70 has-checked:bg-ink has-checked:text-panel has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-action">
-                  {label}
-                  <input type="radio" name="project" value={value} defaultChecked={i === 0} className="size-6 shrink-0 appearance-none rounded-full border-2 border-muted outline-none checked:border-[0.45rem] checked:border-accent" />
-                </label>
-              ))}
-            </div>
+    <section aria-labelledby="review-title" className="bg-panel px-3 pb-3 sm:px-5 sm:pb-5">
+      <form action="/design-review" className="review mx-auto grid max-w-[calc(var(--container-sheet)-1.5rem)] overflow-clip rounded-panel bg-accent text-ink lg:grid-cols-2">
+        <div className="p-6 pt-10 sm:p-10 lg:py-16 lg:pr-0 lg:pl-14">
+          <h2 id="review-title" className="type-head max-w-[14ch] text-display">Start with your load and your site</h2>
+          <p className="mt-5 max-w-[44ch] text-lead">Four short steps. An engineer can then judge which system fits and what is missing.</p>
+          <fieldset className="mt-9">
+            <legend className="pb-2 font-semibold">What are you planning?</legend>
+            {Object.entries(projectTypes).map(([value, label], i) => (
+              <label key={value} className="flex min-h-14 cursor-pointer items-center justify-between gap-4 border-t border-ink/25 py-2 text-lead leading-tight transition-[padding] duration-300 ease-settle last:border-b hover:pl-2 has-checked:pl-2 has-checked:font-semibold has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                {label}
+                <input type="radio" name="project" value={value} defaultChecked={i === 0} className="mr-1 size-6 shrink-0 appearance-none rounded-full border-2 border-ink outline-none checked:border-[0.4rem] checked:border-action" />
+              </label>
+            ))}
           </fieldset>
-          <Button type="submit" className="mt-auto min-h-14! w-full">Continue to load and site</Button>
-        </form>
-      </div>
+          <Button type="submit" className="mt-8 min-h-14! max-sm:w-full">Continue to load and site</Button>
+        </div>
+        <div aria-hidden="true" className="relative min-h-60 max-lg:order-first max-lg:mt-4 max-lg:-mb-4 sm:min-h-96">
+          {Object.entries(reviewStills).map(([value, still]) => (
+            <div key={value} data-for={value} className="review-still absolute inset-0 p-4 lg:p-10"><Still name={still} alt="" sizes="(min-width: 64rem) 50vw, 100vw" className="size-full object-contain" /></div>
+          ))}
+        </div>
+      </form>
     </section>
   );
 }

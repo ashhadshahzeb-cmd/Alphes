@@ -5,6 +5,7 @@ import { FlowCalculator } from "@/components/product/flow-calculator";
 import { ProductViewer } from "@/components/product/product-viewer";
 import { SpecTable } from "@/components/product/spec-table";
 import { ButtonLink } from "@/components/ui/button";
+import { CallBand } from "@/components/ui/call-band";
 import { Still } from "@/components/ui/still";
 import { SampleTag } from "@/components/ui/tag";
 import { UnitSwitch, Value } from "@/components/ui/units";
@@ -172,12 +173,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      <section aria-labelledby="ask" className="bg-accent">
-        <div className="sheet flex flex-wrap items-end justify-between gap-8 py-16 lg:py-20">
-          <h2 id="ask" className="type-head max-w-[18ch] text-heading">Check the {product.name} against your load</h2>
-          <ButtonLink href={review}>Request a design review</ButtonLink>
-        </div>
-      </section>
+      <CallBand id="ask" title={`Check the ${product.name} against your load`} still={`${product.slug}-exploded`}>
+        <ButtonLink href={review}>Request a design review</ButtonLink>
+      </CallBand>
     </div>
   );
 }
